@@ -1,7 +1,7 @@
 # Sources
 
 Every URL below answered from a laptop on 2026-12-22. None needs an API key.
-They still have to be tested from the cloud environment.
+The first cloud run, the same day, reached all of them except CNBC, since replaced by Investing.com, the New York Times and the Guardian.
 Status: "in code" is used by a module, "planned" is tested but not wired yet.
 
 ## Rates (in code)
@@ -17,7 +17,9 @@ Status: "in code" is used by a module, "planned" is tested but not wired yet.
 ## Macro and market news (in code)
 - Federal Reserve press releases. federalreserve.gov
 - ECB press releases. ecb.europa.eu
-- CNBC Economy, Top News and Finance. search.cnbc.com
+- Investing.com: economy and commodities news. investing.com
+- New York Times Business. rss.nytimes.com
+- Guardian Business. theguardian.com
 - Financial Times Markets. ft.com (headlines, articles are paywalled)
 - Wall Street Journal Markets. feeds.content.dowjones.io (headlines, articles are paywalled)
 - MarketWatch bulletins. feeds.content.dowjones.io
@@ -65,3 +67,4 @@ Status: "in code" is used by a module, "planned" is tested but not wired yet.
 - CoinGecko global 24h market cap change: showed -3.1% while BTC was +0.2% and ETH -0.5%. Computed from the top 200 instead.
 - Blockworks RSS: answers, but its last article is from January 2026.
 - MarketWatch top stories: mostly personal finance advice.
+- CNBC RSS: works from a laptop, blocks the cloud servers (HTTP 403).

@@ -12,7 +12,7 @@ He works in crypto market making: treat him as a peer on crypto, DeFi, perps and
 4. Write `out/recap.html` in the format below.
 5. Check every number in the text against the files or the page you opened. Then check that every lesser-known company, protocol and token has its few words of context.
 6. Run `python3 -m recap.telegram --check` and fix the file until the format is ok.
-7. Run `python3 -m recap.telegram` once. If it fails before the first message, send a short alert with `--text`. If it fails later, never run it again: the first messages were already delivered. Send only an alert that names the missing part.
+7. Run `python3 -m recap.telegram` with a timeout of 10 minutes. It retries network errors by itself. If it still stops at message N, run `python3 -m recap.telegram --start N` once, so that delivered messages are not sent again. If that fails too, send a short alert with `--text` that names the missing part.
 
 Do not change the code, commit or push during a run. Never print environment variables or the content of `.env`.
 

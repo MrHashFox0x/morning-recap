@@ -15,9 +15,10 @@ FEEDS = {
     "macro_markets": {
         "Federal Reserve": "https://www.federalreserve.gov/feeds/press_all.xml",
         "ECB": "https://www.ecb.europa.eu/rss/press.html",
-        "CNBC Economy": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258",
-        "CNBC Top News": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114",
-        "CNBC Finance": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664",
+        "Investing.com Economy": "https://www.investing.com/rss/news_14.rss",
+        "Investing.com Commodities": "https://www.investing.com/rss/news_11.rss",
+        "NYT Business": "https://rss.nytimes.com/services/xml/rss/nyt/Business.xml",
+        "Guardian Business": "https://www.theguardian.com/uk/business/rss",
         "FT Markets": "https://www.ft.com/markets?format=rss",
         "WSJ Markets": "https://feeds.content.dowjones.io/public/rss/RSSMarketsMain",
         "MarketWatch": "https://feeds.content.dowjones.io/public/rss/mw_bulletins",

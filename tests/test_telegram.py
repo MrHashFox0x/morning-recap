@@ -2,7 +2,7 @@ import io
 import os
 import unittest
 from unittest.mock import patch
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 
 from recap import telegram
 
@@ -31,7 +31,28 @@ class TelegramTest(unittest.TestCase):
             self.assertEqual(telegram.call("sendMessage", {}), {"ok": 1})
         sleep.assert_called_once_with(7)
 
-    def test_errors_hide_the_token_and_are_not_retried(self):
+    def test_retries_a_cut_connection(self):
+        answers = [URLError("closed"), io.BytesIO(b'{"result": {"ok": 1}}')]
+        with patch.dict(os.environ, FAKE), \
+                patch.object(telegram.urllib.request, "urlopen", side_effect=answers), \
+                patch.object(telegram.time, "sleep"):
+            self.assertEqual(telegram.call("sendMessage", {}), {"ok": 1})
+
+    def test_does_not_repeat_a_refused_message(self):
+        refused = HTTPError("u", 400, "", None, io.BytesIO(b'{"description": "bad"}'))
+        with patch.dict(os.environ, FAKE), \
+                patch.object(telegram.urllib.request, "urlopen", side_effect=refused) as urlopen:
+            with self.assertRaises(telegram.TelegramError):
+                telegram.call("sendMessage", {})
+        self.assertEqual(urlopen.call_count, 1)
+
+    def test_resumes_from_a_message(self):
+        with patch.dict(os.environ, FAKE), patch.object(telegram.time, "sleep"), \
+                patch.object(telegram, "call") as call:
+            telegram.send(["one", "two", "three"], start=2)
+        self.assertEqual([c.args[1]["text"] for c in call.call_args_list], ["two", "three"])
+
+    def test_errors_hide_the_token(self):
         leak = ValueError("https://api.telegram.org/bot123:abc/x")
         with patch.dict(os.environ, FAKE), \
                 patch.object(telegram.urllib.request, "urlopen", side_effect=leak) as urlopen:
